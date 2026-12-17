@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Question from '../components/Question.jsx'
-import { messages, reference } from '../data/http.js'
+import { messages, methods, statusCodes } from '../data/http.js'
 import { httpChecks } from '../data/questions.js'
 export default function Http({ complete }) {
   const [note, setNote] = useState('')
@@ -13,7 +13,14 @@ export default function Http({ complete }) {
           <p role="status">{lines.some(([, info]) => info === note) && note}</p>
         </section>
       ))}
-      <dl className="ref">{Object.entries(reference).map(([k, v]) => <div key={k}><dt><code>{k}</code></dt><dd>{v}</dd></div>)}</dl>
+      <section className="panel">
+        <h2>HTTP Status Codes</h2>
+        <dl className="ref-inline">{statusCodes.map(([code, desc]) => <div key={code}><dt><code>{code}</code></dt><dd>{desc}</dd></div>)}</dl>
+      </section>
+      <section className="panel">
+        <h2>HTTP Methods</h2>
+        <dl className="ref-inline">{methods.map(([method, desc]) => <div key={method}><dt><code>{method}</code></dt><dd>{desc}</dd></div>)}</dl>
+      </section>
       {httpChecks.map((q) => <Question key={q.id} item={q} onAnswer={(ok) => ok && complete(q.id)} />)}
     </>
   )

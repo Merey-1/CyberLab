@@ -38,7 +38,7 @@ export default function Regex({ done, complete }) {
         <label>Test string<input value={text} maxLength={300} onChange={(e) => update(pattern, e.target.value)} /></label>
         <Highlight text={text} matches={matches} />
         <p role="status">{error || feedback}{done.includes(ex.id) && ' Exercise solved.'}</p>
-        <button onClick={() => setHelp(ex.hint)}>Show hint</button> <button onClick={() => setHelp('One answer: ' + ex.answer)}>Show answer</button>
+        <button onClick={() => setHelp(ex.hint)}>Show hint</button> <button onClick={() => setHelp('Correct answer: ' + ex.answer)}>Show answer</button>
         <p role="status">{help}</p>
       </section>
     </>
