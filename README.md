@@ -1,19 +1,21 @@
 # CyberLab
-Beginner cybersecurity lab: regex playground, log analysis, HTTP basics and a security quiz. All data is fictional; progress is saved in LocalStorage.
 
-## Run
-Requires Node.js 20+.
+CyberLab is an interactive, browser-based cybersecurity learning platform built with React and Vite. It provides hands-on exercises on fictional data across four modules: Regex Playground, Log Analysis, HTTP Basics, and Security Quiz.
 
-    npm install
-    npm run dev
+## Getting Started
 
-Open the URL Vite prints. `npm run build` creates a production build in `dist/`.
+**Prerequisites:**
+- Node.js 20+
+- npm
+- Git
 
-## Extend
-Exercise content lives in `src/data/`; progress totals update automatically.
+**Installation and running:**
 
-## Test
-`npm test` runs the unit tests for regex checking and progress data (no install needed).
+```bash
+git clone https://github.com/Merey-1/CyberLab.git
+cd CyberLab
+npm install
+npm run dev
+```
 
-## How scoring works
-The quiz score counts first attempts and is saved when the last question is answered. A correct retry still counts toward progress. A regex exercise is solved when the pattern works on both the current test string and the original one.
+Once the development server starts, open the local URL displayed in the terminal (normally `http://localhost:3000`).
